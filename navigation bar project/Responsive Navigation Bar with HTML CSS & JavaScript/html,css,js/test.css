@@ -1,0 +1,31 @@
+.darkLight-searchBox{
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+}
+
+.darkLight-searchBox .dark-light, .darkLight-searchBox .searchBox{
+    height: 40px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: red;
+    margin: 0 5px;
+}
+
+.dark-light i , .searchBox i{
+    position: absolute;
+    font-size: 22px;
+    color: green;
+}
+
+.dark-light i.sun{
+    opacity: 0;
+    pointer-events: none;
+} 
+.searchBox i.search{
+    opacity: 0;
+    pointer-events: none;
+} 
