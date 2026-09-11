@@ -62,7 +62,7 @@
     overflow-y: auto;
 }
 
-.sidebar .nav-links{
+.sidebar.close .nav-links{
     overflow: visible;
 
 }
@@ -185,9 +185,6 @@
     display: block;
 
 }
-.sidebar.close .nav-links li .sub-menu .link_name{
-    display: none;
-}
 
 .sidebar .nav-links li .sub-menu.blank{
     opacity: 0;
@@ -210,6 +207,8 @@
 .sidebar .profile-details{
     position: fixed;
     bottom: 0;
+    left: 0;
+    width: 260px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -219,7 +218,19 @@
 }
 
 .sidebar.close .profile-details{
-    width: 78px; 
+    width: 78px;
+}
+
+/* Sidebar close অবস্থায় শুধু avatar দেখাবে */
+.sidebar.close .profile-details .name-job,
+.sidebar.close .profile-details .bx-log-out{
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.sidebar.close .profile-details .profile-content{
+    margin-left: -6px;
 }
 
 .sidebar .profile-details .profile-content{
@@ -260,7 +271,7 @@
     background: #E4E9F7;
     height: 100vh;
     left: 260px;
-    width: calc(100% -260px);
+    width: calc(100% - 260px);
     transition: all 0.5s ease;
     
 }
@@ -292,6 +303,49 @@
     font-size: 26px;
     font-weight: 600;
 
+}
+
+/* ================= Responsive ================= */
+
+/* ছোট স্ক্রিনে (Tablet) sidebar অটোমেটিক close মোডে যাবে */
+@media (max-width: 900px){
+    .sidebar{
+        width: 78px;
+    }
+
+    .sidebar .profile-details{
+        width: 78px;
+    }
+
+    .home-section{
+        left: 78px;
+        width: calc(100% - 78px);
+    }
+}
+
+/* আরও ছোট স্ক্রিনে (Mobile) নাম, পদবি ও logout icon লুকাবে */
+@media (max-width: 500px){
+    .sidebar .profile-details .name-job{
+        display: none;
+    }
+
+    .sidebar .profile-details .bx-log-out{
+        display: none;
+    }
+
+    .sidebar .profile-details .profile-content{
+        margin: 0 auto;
+    }
+
+    .sidebar .profile-details img{
+        height: 44px;
+        width: 44px;
+        margin: 0;
+    }
+
+    .home-section .home-content .text{
+        font-size: 20px;
+    }
 }
 
 
